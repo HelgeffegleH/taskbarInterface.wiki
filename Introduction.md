@@ -1,5 +1,3 @@
-# taskbarInterface
-
 The purpose of this class is to let you easily add some taskbar extensions to your application's windows. Including, button controls, icon overlay, taskbar progress bar, custom thumbnail preview and more.
 
 ##### First step:
