@@ -44,7 +44,7 @@ Show progress bar behind the taskbar icon. For changing the taskbar icon, see `s
 
     tbi.SetProgressType("Red")		; Use red color.
     Loop, 100 {
-        tbi.setProgress(A_Index)	; Set progress to a value between 0 and 100
+        tbi.setProgress(A_Index)		; Set progress to a value between 0 and 100
         someAction()			; Do something before updating the progress
     }
 
