@@ -23,7 +23,7 @@ Add up to seven buttons under the thumbnail preview.
     tbi.showButton(1)		; Show button number 1.
 
 ---
-### Overlayicon
+### Icon overlay
 
 ![Overlay icon](https://github.com/HelgeffegleH/taskbarInterface/raw/master/wikipics/overlayicon.bmp)
 
