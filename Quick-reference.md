@@ -1,6 +1,9 @@
 # All methods
 
 ## Button methods
+
+**[Button docs](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#button-methods)**
+
 	showButton(n)
 	hideButton(n)	
 	disableButton(n)
@@ -18,6 +21,8 @@
 
 ## Progress bar methods
 
+**[Progress docs](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#progress-bar)**
+
 	setProgress(value:=0) ; 0-100
 	SetProgressType(type:="Normal") 			; Green, red, yellow, INDETERMINATE
 	setTaskbarIconColor(color:="off")			; Sets the background color, behind the taskbar icon
@@ -25,13 +30,17 @@
 
 
 ## Taskbar icon methods
+
+**[Icon docs](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#icons)**
 	
 	setTaskbarIcon(smallIconHandle,bigIconHandle:="")	; Change the (big) taskbar icon, and the (small) window caption icon
 	setOverlayIcon(hIcon:=0,text:="") 			; Puts a small icon over the taskbar icon.
 
 	
 ## Thumbnail and peek preview methods
-	
+
+**[Preview docs](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#thumbnail-and-peek-preview)**
+
 	enableCustomThumbnailPreview(bitmapOrBitmapFunc,rate:=0, autoDeleteBitmap:=true, addBorder:=false)
 	disableCustomThumbnailPreview()
 
@@ -45,11 +54,15 @@
 	unexcludeFromPeek()
 
 ## Template methods.
-	
+
+**[Template docs](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#templates)**
+
 	makeTemplate(templateFunction,WinTitle:="",excludeWinTitle:="") 
 	removeTemplate(n)
 
 ## Misc.
+
+**[Misc docs](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#misc)**
 
 	restoreTaskbar()
 	stopThisButtonMonitor()
