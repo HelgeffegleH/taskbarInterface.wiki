@@ -3,7 +3,7 @@ The purpose of this class is to let you easily add some taskbar extensions to yo
 ##### First step:
 
     #include taskbarInterface.ahk
-    tbi := new taskbarInterface(hwnd  [, callback])
+    tbi := new taskbarInterface(hwnd  [, callbackFunction])
 
 First include the file, then specify the handle (`hwnd`) to the window to which the extensions will be applied. Optionally, if you are going to use the button extension, add a `callback function` for when the user pushes the buttons. Keep your *reference* until you have added all extensions, here it is called `tbi`.
 
@@ -43,7 +43,7 @@ Show progress bar behind the taskbar icon. For changing the taskbar icon, see `s
 ##### Basic usage:
 
     tbi.SetProgressType("Red")		; Use red color.
-    Loop, 100 {
+    Loop 100 {
         tbi.setProgress(A_Index)		; Set progress to a value between 0 and 100
         someAction()			; Do something before updating the progress
     }
