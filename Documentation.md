@@ -2,7 +2,7 @@
 
 The first step is to attach an interface to a window. The application must own the window.
 
-	tbi := new taskbarInterface(hWnd[, callbackFunction:="", mute:=false])
+	tbi := new taskbarInterface(hWnd [, callbackFunction:="", mute:=false])
 ### Parameters
 
 * `hWnd`, handle to the window to which the interface will apply.
