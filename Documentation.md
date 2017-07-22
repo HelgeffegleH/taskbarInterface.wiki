@@ -35,12 +35,12 @@ In the subsequent, `tbi` will represent an object derived from the `taskbarInter
 
 There are **six** _groups_ of available methods,
 
-* **[Button methods](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/_edit#button-methods)**
-* **[Icons](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/_edit#icons)**
-* **Progress bars**
-* **Previews**
-* **Templates**
-* **Misc**
+* **[Button methods](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#button-methods)**
+* **[Icons](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#icons)**
+* **[Progress bars](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#Progress-bars)**
+* **[Previews](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#Previews)**
+* **[Templates](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#Templates)**
+* **[Misc](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#Misc)**
 
 ## Button methods.
 
