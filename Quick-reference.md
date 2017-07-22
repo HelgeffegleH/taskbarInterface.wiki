@@ -23,10 +23,12 @@
 	setTaskbarIconColor(color:="off")			; Sets the background color, behind the taskbar icon
 	flashTaskbarIcon(color:="off", nFlashes:=5, flashTime:=250, offTime:=250)
 
+
 ## Taskbar icon methods
 	
 	setTaskbarIcon(smallIconHandle,bigIconHandle:="")	; Change the (big) taskbar icon, and the (small) window caption icon
 	setOverlayIcon(hIcon:=0,text:="") 			; Puts a small icon over the taskbar icon.
+
 	
 ## Thumbnail and peek preview methods
 	
