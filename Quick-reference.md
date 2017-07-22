@@ -1,5 +1,12 @@
 # All methods
 
+* [Buttons](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#button-methods)
+* [Progress bar](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#progress-bar-methods)
+* [Taskbar icon](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#taskbar-icon-methods)
+* [Thumbnail preview](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#thumbnail-and-peek-preview)
+* [Templates](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#template-methods)
+* [Misc](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#misc)
+
 ## Button methods
 
 **[Button docs](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#button-methods)**
