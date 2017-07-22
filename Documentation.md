@@ -37,10 +37,10 @@ There are **six** _groups_ of available methods,
 
 * **[Button methods](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#button-methods)**
 * **[Icons](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#icons)**
-* **[Progress bars](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#Progress-bars)**
-* **[Previews](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#Previews)**
-* **[Templates](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#Templates)**
-* **[Misc](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation/#Misc)**
+* **[Previews](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#thumbnail-and-peek-preview)**
+* **[Progress bars](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#progress-bar)**
+* **[Templates](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#templates)**
+* **[Misc](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#misc)**
 
 ## Button methods.
 
