@@ -5,9 +5,9 @@ The first step is to attach an interface to a window. The application must own t
 	tbi := new taskbarInterface(hWnd [, callbackFunction:="", mute:=false])
 ### Parameters
 
-* `hWnd`, handle to the window to which the interface will apply.
-* `callbackFunction`, a function name, func or bound func object, which will be called when a taskbar button is clicked.
-* `mute`, set to true to suppress exceptions thrown on failure.
+>* `hWnd`, handle to the window to which the interface will apply.
+>* `callbackFunction`, a function name, func or bound func object, which will be called when a taskbar button is clicked.
+>* `mute`, set to true to suppress exceptions thrown on failure.
 
 About the callback function,
 
@@ -15,8 +15,8 @@ About the callback function,
 
 The callback function will be called with two parameters.
 
-* `n`, the clicked button's identification number, in the range `1` to `7`
-* `ref`, a reference to the button's associated interface.
+>* `n`, the clicked button's identification number, in the range `1` to `7`
+>* `ref`, a reference to the button's associated interface.
 
 ### Example
 	
@@ -63,24 +63,24 @@ In the image there are four buttons, button number `1` is the left-most button, 
 	
 	setButtonIcon(n,hIcon)
 
-* `n`, the button number which will use the icon.
-* `hIcon`, a handle to the icon which will be used by button `n`. Call `queryButtonIconSize()` to obtain the required size of the icon. See `queryButtonIconSize()` below.
+>* `n`, the button number which will use the icon.
+>* `hIcon`, a handle to the icon which will be used by button `n`. Call `queryButtonIconSize()` to obtain the required size of the icon. See `queryButtonIconSize()` below.
 
 Alternatively, you can define an _image list_, of bitmaps, from which you can specify an image to use for a button. First you add the bitmaps (the list is created on first addition), using,
 
 	[nIL:=] addToImageList(bitmap[,bitmapIsHandle:=false])
 
-* `bitmap`, is a handle to a bitmap or a path to an image, or an object on the form: `bitmap:=[path,iconNumber]`. 
+>* `bitmap`, is a handle to a bitmap or a path to an image, or an object on the form: `bitmap:=[path,iconNumber]`. 
 Path is relative to script directory if not full. 
-* `bitmapIsHandle`, specify `true` if `bitmap` is a valid handle to a bitmap.
-* `nIL`, return value, the added image's index in the image list. The first image has index `1`, second `2` and so on.
+>* `bitmapIsHandle`, specify `true` if `bitmap` is a valid handle to a bitmap.
+>* `nIL`, return value, the added image's index in the image list. The first image has index `1`, second `2` and so on.
 
 When specifying a handle, call `queryButtonIconSize()` to obtain the required size of the bitmap. See `queryButtonIconSize()` below.
 
 	setButtonImage(n,nIL) 	
 
-* `n`, button number which will use the image. 
-* `nIL`, the index of the image to use as button `n`'s image, this is the number returned by `addToImageList()`.
+>* `n`, button number which will use the image. 
+>* `nIL`, the index of the image to use as button `n`'s image, this is the number returned by `addToImageList()`.
 
 To destroy the image list, call
 
@@ -90,7 +90,7 @@ To obtain the required icon and image sizes, call,
 
 	[sz:=] queryButtonIconSize()
 
-* `sz`, return value, an array on the for, `{w:width, h:height}`, which are the required pixel **width** and **height** for the button icons.
+>* `sz`, return value, an array on the for, `{w:width, h:height}`, which are the required pixel **width** and **height** for the button icons.
 
 Example,
 
@@ -105,8 +105,8 @@ Enable a tooltip when the mouse cursor hovers over the button for a few seconds.
 
 	setButtonToolTip(n [,text:=""])
 
-* `n`, the button number.
-* `text`, the text to display, omit to remove the tooltip.
+>* `n`, the button number.
+>* `text`, the text to display, omit to remove the tooltip.
 
 ### Misc. button methods.
 
@@ -114,15 +114,15 @@ To make button click cause the thumbnail preview to be dismissed (closed), use
 
 	dismissPreviewOnButtonClick(n[, dismiss:=true])	
 
-* `n`, the button number.
-* `dismiss`, specify `true` to make button  `n`'s  click dismiss the preview. Call with  `dismiss:=false`  to  invoke  the  default behaviour, i.e, no dismiss on click.
+>* `n`, the button number.
+>* `dismiss`, specify `true` to make button  `n`'s  click dismiss the preview. Call with  `dismiss:=false`  to  invoke  the  default behaviour, i.e, no dismiss on click.
 
 Button backgrounds can be removed or re-added,
 
 	removeButtonBackground(n)
 	reAddButtonBackground(n)
 
-* `n`, the button number. 
+>* `n`, the button number. 
 
 The button has a background by default. (Note: the background looks more like a border.)
 
@@ -131,14 +131,14 @@ Toggle the interactive state of a button,
 	setButtonNonInteractive(n)
 	setButtonInteractive(n)
 
-* `n`, the button number. 
+>* `n`, the button number. 
 
 Similar to `disableButton(n)`, but the button doesn't gray out.
 For changing or specifying the button callback function,
 
 	setButtonCallback([onButtonClickFunction:=""])
 
-* `onButtonClickFunction`, function name, func or bound func object to use as callback function for button clicks. Omit paramters to remove callbacks
+>* `onButtonClickFunction`, function name, func or bound func object to use as callback function for button clicks. Omit paramters to remove callbacks
 
 
 ## Icons
@@ -149,9 +149,9 @@ To display an overlay icon such as the one depicted above, call,
 
 	setOverlayIcon([hIcon:=0,text:=""])
 
-* `hIcon`, the handle to an icon to be used as the overlay. This  should  be  a  small  icon, measuring  16x16  pixels  at 96 dpi. If an overlay icon is already applied to the taskbar button, that existing overlay is replaced.
+>* `hIcon`, the handle to an icon to be used as the overlay. This  should  be  a  small  icon, measuring  16x16  pixels  at 96 dpi. If an overlay icon is already applied to the taskbar button, that existing overlay is replaced.
 Omit the handle paramter to remove the icon.
-* `text`, a string that provides an alt text version of the information conveyed by the overlay, **for accessibility purposes**.
+>* `text`, a string that provides an alt text version of the information conveyed by the overlay, **for accessibility purposes**.
 
 To use a bitmap as the overlay icon, you can use LoadPictureType to load a bitmap as an icon, see [LoadPictureType](https://github.com/HelgeffegleH/LoadPictureType "LoadPictureType")
 
@@ -159,8 +159,8 @@ Change the taskbar icon, and / or the window caption icon,
 	
 	setTaskbarIcon(smallIconHandle [,bigIconHandle:=""])
 
-* `smallIconHandle`, an icon handle to the window's new caption icon.
-* `bigIconHandle`,  an icon handle to the window's new taskbar icon.
+>* `smallIconHandle`, an icon handle to the window's new caption icon.
+>* `bigIconHandle`,  an icon handle to the window's new taskbar icon.
 
 The system displays the large icon in the `ALT+TAB` preview, and the small icon in the window caption.
 
@@ -170,10 +170,10 @@ The thumbnail preview is the _live display_ of a window which is shown when you 
 
 	enableCustomThumbnailPreview(bitmapOrBitmapFunc[, rate:=0, autoDeleteBitmap:=true, addBorder:=false])
 
-* `bitmapOrBitmapFunc`,	a bitmap handle to use as a static image in the preview, or a func object. This function should return a bitmap handle to be used as thumbnail preview for the interface's window.
-* `rate`, the rate in ms at which the bitmap will be updated, `bitmapFunc` will be called every `rate` ms, requesting a new bitmap handle in return. Set `rate:=0` if passing a bitmap as `bitmapOrBitmapFunc`.
-* `autoDeleteBitmap`, set to `true` to let the interface dispose of the bitmap when it is finished with it.
-* `addBorder`, set to `true` to draw a frame around the bitmap.
+>* `bitmapOrBitmapFunc`,	a bitmap handle to use as a static image in the preview, or a func object. This function should return a bitmap handle to be used as thumbnail preview for the interface's window.
+>* `rate`, the rate in ms at which the bitmap will be updated, `bitmapFunc` will be called every `rate` ms, requesting a new bitmap handle in return. Set `rate:=0` if passing a bitmap as `bitmapOrBitmapFunc`.
+>* `autoDeleteBitmap`, set to `true` to let the interface dispose of the bitmap when it is finished with it.
+>* `addBorder`, set to `true` to draw a frame around the bitmap.
 
 The `bitmapFunc` is called with three parameters, max `width` and `height` of the requested bitmap, and a `reference` to the interface. Example,
 
@@ -191,11 +191,11 @@ To restore the preview to its default state, call
 For the peek preview, use
 
 	enableCustomPeekPreview(bitmapOrBitmapFunc, [rate:=0,x:="",y:="",autoDeleteBitmap:=true, addBorder:=false])
-* `bitmapOrBitmapFunc`, same as `enableCustomThumbnailPreview()`.
-* `rate`, same as for `enableCustomThumbnailPreview()`.
-* `x, y`, offset for the bitmap.
-* `autoDeleteBitmap`, same as for `enableCustomThumbnailPreview()`.
-* `addBorder`, same as for `enableCustomThumbnailPreview()`.
+>* `bitmapOrBitmapFunc`, same as `enableCustomThumbnailPreview()`.
+>* `rate`, same as for `enableCustomThumbnailPreview()`.
+>* `x, y`, offset for the bitmap.
+>* `autoDeleteBitmap`, same as for `enableCustomThumbnailPreview()`.
+>* `addBorder`, same as for `enableCustomThumbnailPreview()`.
 
 If you have previously called `disallowPeek()`, call `allowPeek()` before calling `enableCustomPeekPreview()`.
 Restore the peek preview by calling,
@@ -206,10 +206,10 @@ The default thumbnail preview shows a live preview of the entire window, this pr
 	
 	setThumbnailClip(left:="",top:="",right:="",bottom:="")
 
-* `left`, the x-coordinate of the upper-left corner of the rectangle. (`x1`)
-* `top`, the y-coordinate of the upper-left corner of the rectangle. (`y1`)
-* `right`, the x-coordinate of the lower-right corner of the rectangle. (`x2`)
-* `bottom`, the y-coordinate of the lower-right corner of the rectangle. (`y2`)
+>* `left`, the x-coordinate of the upper-left corner of the rectangle. (`x1`)
+>* `top`, the y-coordinate of the upper-left corner of the rectangle. (`y1`)
+>* `right`, the x-coordinate of the lower-right corner of the rectangle. (`x2`)
+>* `bottom`, the y-coordinate of the lower-right corner of the rectangle. (`y2`)
 
 Some related [dwm](https://msdn.microsoft.com/en-us/library/windows/desktop/aa969499(v=vs.85).aspx "Desktop Window Manager") functions for the peek preview,
 	
@@ -230,19 +230,19 @@ Displays or updates a progress bar behind a taskbar icon to show the specific pe
 
 	setProgress([value:=0])
 
-* `value` in the range `(0,100)`. Where `0` means no progress, and `100` means full (completed) progress.
+>* `value` in the range `(0,100)`. Where `0` means no progress, and `100` means full (completed) progress.
 
 For changing the color of the progress, use,
 
 	SetProgressType([type:="Normal"])
 
-* `type`, string, valid options are one of,
+>* `type`, string, valid options are one of,
 	
-* `Off`, to remove the progress bar.
-* `Normal` or `green`, for green progress bar
-* `Error` or `red`, for red progress bar
-* `Paused`, `Pause` or `yellow`, for yellow progress bar
-* `INDETERMINATE`, from msdn: _The progress indicator does not grow in size, but cycles repeatedly  along  thelength  of the taskbar button_
+>* `Off`, to remove the progress bar.
+>* `Normal` or `green`, for green progress bar
+>* `Error` or `red`, for red progress bar
+>* `Paused`, `Pause` or `yellow`, for yellow progress bar
+>* `INDETERMINATE`, from msdn: _The progress indicator does not grow in size, but cycles repeatedly  along  thelength  of the taskbar button_
 	
 To set the color behind taskbar icon call this method, specifing either, `green`, `red` or `yellow` for color, or omit parameters to restore,
 
@@ -254,10 +254,10 @@ A more configurable flash than `ahk`'s built-in gui flash.
 
 	flashTaskbarIcon([color:="off", nFlashes:=5, flashTime:=250, offTime:=250]){
 
-* `color`, the color of the flash, valid `color` options are `green`, `red` and `yellow`.
-* `nFlashes`, the number of flashes.
-* `flashTime`. in ms, the time the flash is showing.
-* `offTime`, in ms, the time the flash is not showing
+>* `color`, the color of the flash, valid `color` options are `green`, `red` and `yellow`.
+>* `nFlashes`, the number of flashes.
+>* `flashTime`. in ms, the time the flash is showing.
+>* `offTime`, in ms, the time the flash is not showing
 
 Uses a timer to let script run _in parallel_, use `Sleep()` if undesired. These paramters are not trivial to tweak. In particular, note that flashing to quickly, may omit the effect.
 
@@ -267,16 +267,16 @@ Specifies or updates the text of the tooltip that is displayed when the mouse po
 
 	setThumbnailToolTip([text:=""])
 
-* `Text`, string specifying the new text to show as tooltip when mouse cursor hovers over the thumbnail preview. Omit parameters to remove the tooltip.
+>* `Text`, string specifying the new text to show as tooltip when mouse cursor hovers over the thumbnail preview. Omit parameters to remove the tooltip.
 
 ## Templates.
 For automatically attaching _template_ interfaces to selected (`WinTitle`) windows when they are created. In particular, see the _MsgBox example_ in the examples folder.
 
 	[tn :=] makeTemplate(templateFunction [,WinTitle:="",excludeWinTitle:=""])
-* `templateFunction`, this function is called when a new window, matching `WinTitle` and not matching `excludeWinTitle`, is created. The function recieves the handle (`hWnd`) to the new window, and defines an interface for it.
-* `WinTitle`, matching criteria for qualifying a window for the template, can be an array of `WinExist` paramters, i.e., `["WinTitle", "WinText", "ExcludeTitle", "ExcludeText"]`
-* `excludeWinTitle`, matching criteria for disqualifying a window for the template, can also be an array of `WinExist` paramters. 
-* `tn`, return value, template number, the number of the template. Use to remove template,
+>* `templateFunction`, this function is called when a new window, matching `WinTitle` and not matching `excludeWinTitle`, is created. The function recieves the handle (`hWnd`) to the new window, and defines an interface for it.
+>* `WinTitle`, matching criteria for qualifying a window for the template, can be an array of `WinExist` paramters, i.e., `["WinTitle", "WinText", "ExcludeTitle", "ExcludeText"]`
+>* `excludeWinTitle`, matching criteria for disqualifying a window for the template, can also be an array of `WinExist` paramters. 
+>* `tn`, return value, template number, the number of the template. Use to remove template,
 
 	removeTemplate(tn)
 
