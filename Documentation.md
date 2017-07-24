@@ -190,7 +190,7 @@ To restore the preview to its default state, call
 
 For the peek preview, use
 
-	enableCustomPeekPreview(bitmapOrBitmapFunc, [rate:=0,x:="",y:="",autoDeleteBitmap:=true, addBorder:=false]){
+	enableCustomPeekPreview(bitmapOrBitmapFunc, [rate:=0,x:="",y:="",autoDeleteBitmap:=true, addBorder:=false])
 * `bitmapOrBitmapFunc`, same as `enableCustomThumbnailPreview()`.
 * `rate`, same as for `enableCustomThumbnailPreview()`.
 * `x, y`, offset for the bitmap.
@@ -238,11 +238,11 @@ For changing the color of the progress, use,
 
 * `type`, string, valid options are one of,
 	
-** `Off`, to remove the progress bar.
-** `Normal` or `green`, for green progress bar
-** `Error` or `red`, for red progress bar
-** `Paused`, `Pause` or `yellow`, for yellow progress bar
-** `INDETERMINATE`, from msdn: _The progress indicator does not grow in size, but cycles repeatedly  along  thelength  of the taskbar button_
+* `Off`, to remove the progress bar.
+* `Normal` or `green`, for green progress bar
+* `Error` or `red`, for red progress bar
+* `Paused`, `Pause` or `yellow`, for yellow progress bar
+* `INDETERMINATE`, from msdn: _The progress indicator does not grow in size, but cycles repeatedly  along  thelength  of the taskbar button_
 	
 To set the color behind taskbar icon call this method, specifing either, `green`, `red` or `yellow` for color, or omit parameters to restore,
 
