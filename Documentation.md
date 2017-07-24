@@ -157,25 +157,30 @@ To use a bitmap as the overlay icon, you can use LoadPictureType to load a bitma
 
 Change the taskbar icon, and / or the window caption icon,
 	
-	setTaskbarIcon(smallIconHandle [,bigIconHandle:=""]){
+	setTaskbarIcon(smallIconHandle [,bigIconHandle:=""])
 
 * `smallIconHandle`, an icon handle to the window's new caption icon.
 * `bigIconHandle`,  an icon handle to the window's new taskbar icon.
 
-The system displays the large icon in the ALT+TAB dialog box, and the small icon in the window caption.
+The system displays the large icon in the `ALT+TAB` preview, and the small icon in the window caption.
 
 ## Thumbnail and peek Preview
 
-The thumbnail preview is the _live display_ of a window which is shown when you hover the mouse cursor over the window's taskbar button. The peek preview is the _live display_ of the window which is shown when you hover the mouse cursor over the thumbnail preview. The thumbnail preview is also shown in the `alt-tab` and `win-tab` menues. You can change these preview to display the bitmap(s) of your choise,
+The thumbnail preview is the _live display_ of a window which is shown when you hover the mouse cursor over the window's taskbar button. The peek preview is the _live display_ of the window which is shown when you hover the mouse cursor over the thumbnail preview. The thumbnail preview is also shown in the `ALT+TAB` and `WIN+TAB` menus. You can change these preview to display the bitmap(s) of your choise,
 
 	enableCustomThumbnailPreview(bitmapOrBitmapFunc[, rate:=0, autoDeleteBitmap:=true, addBorder:=false])
 
 * `bitmapOrBitmapFunc`,	a bitmap handle to use as a static image in the preview, or a func object. This function should return a bitmap handle to be used as thumbnail preview for the interface's window.
-* `rate`, the rate in ms at which the bitmap will be updated, `bitmapFunc` will be called every `rate` ms, requesting a new bitmap handle in return. Set `rate` 0 if passing a bitmap as `bitmapOrBitmapFunc`.
+* `rate`, the rate in ms at which the bitmap will be updated, `bitmapFunc` will be called every `rate` ms, requesting a new bitmap handle in return. Set `rate:=0` if passing a bitmap as `bitmapOrBitmapFunc`.
 * `autoDeleteBitmap`, set to `true` to let the interface dispose of the bitmap when it is finished with it.
 * `addBorder`, set to `true` to draw a frame around the bitmap.
 
-The `bitmapFunc` is called with three parameters, max `width` and `height` of the requested bitmap, and a reference to the interface.
+The `bitmapFunc` is called with three parameters, max `width` and `height` of the requested bitmap, and a `reference` to the interface. Example,
+
+	myBitmapFunc(w,h,ref){
+		hBitmap := makeBitmap(w,h)
+		return hBitmap
+	}
 
 Note: if not also providing a custom peek preview, it is recommended that you call the method `disallowPeek()` (see below).
 
