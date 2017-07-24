@@ -276,9 +276,13 @@ For automatically attaching _template_ interfaces to selected (`WinTitle`) windo
 * `templateFunction`, this function is called when a new window, matching `WinTitle` and not matching `excludeWinTitle`, is created. The function recieves the handle (`hWnd`) to the new window, and defines an interface for it.
 * `WinTitle`, matching criteria for qualifying a window for the template, can be an array of `WinExist` paramters, i.e., `["WinTitle", "WinText", "ExcludeTitle", "ExcludeText"]`
 * `excludeWinTitle`, matching criteria for disqualifying a window for the template, can also be an array of `WinExist` paramters. 
-* `tn`, return value, template number, the number of the template. Use to remove template,
+* `tn`, return value, template number, the number of the template.
+
+To remove templates, use
 
 	removeTemplate(tn)
+
+*`tn`, the template number to remove, as returned by  `makeTemplate()`.
 
 For an example of template usage, see the _MsgBox example_ in the examples folder.
 ## Misc.
