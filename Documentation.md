@@ -178,8 +178,8 @@ The thumbnail preview is the _live display_ of a window which is shown when you 
 The `bitmapFunc` is called with three parameters, max `width` and `height` of the requested bitmap, and a `reference` to the interface. Example,
 
 	myBitmapFunc(w,h,ref){
-		hBitmap := makeBitmap(w,h)
-		return hBitmap
+		hBitmap := makeBitmap(w,h)	; Make a bitmap
+		return hBitmap			; Return it to the interface, it will dispose of it unless autoDeleteBitmap:=false
 	}
 
 Note: if not also providing a custom peek preview, it is recommended that you call the method `disallowPeek()` (see below).
@@ -198,7 +198,7 @@ For the peek preview, use
 * `addBorder`, same as for `enableCustomThumbnailPreview()`.
 
 If you have previously called `disallowPeek()`, call `allowPeek()` before calling `enableCustomPeekPreview()`.
-Restor the peek preview by calling,
+Restore the peek preview by calling,
 	
 	disableCustomPeekPreview()
 
@@ -226,15 +226,17 @@ Some related [dwm](https://msdn.microsoft.com/en-us/library/windows/desktop/aa96
 
 ![Progress](https://github.com/HelgeffegleH/taskbarInterface/raw/master/wikipics/progress.bmp)
 
-Displays or updates a progress bar hosted in a taskbar button  to show the specific percentage completed of the full operation. To set the amount of progress, use
+Displays or updates a progress bar behind a taskbar icon to show the specific percentage completed of some operation. To set the amount of progress, use
 
 	setProgress([value:=0])
 
-Supply a `value` in the range `(0,100)`. Where `0` means no progress, and `100` means full (completed) progress. For changing the color of the progress, use,
+* `value` in the range `(0,100)`. Where `0` means no progress, and `100` means full (completed) progress.
+
+For changing the color of the progress, use,
 
 	SetProgressType([type:="Normal"])
 
-Valid input values for type are,
+* `type`, string, valid options are one of,
 	
 ** `Off`, to remove the progress bar.
 ** `Normal` or `green`, for green progress bar
