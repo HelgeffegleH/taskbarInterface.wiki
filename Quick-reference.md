@@ -15,6 +15,7 @@
 	hideButton(n)	
 	disableButton(n)
 	enableButton(n) 
+	[nIL:=] addToImageList(bitmap [,bitmapIsHandle:=false])
 	setButtonImage(n,nIL)
 	setButtonIcon(n,hIcon)
 	queryButtonIconSize()
