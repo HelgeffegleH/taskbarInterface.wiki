@@ -282,7 +282,9 @@ To remove templates, use
 
 	removeTemplate(tn)
 
-*`tn`, the template number to remove, as returned by  `makeTemplate()`.
+
+* `tn`, the template number to remove, as returned by  `makeTemplate()`.
+
 
 For an example of template usage, see the _MsgBox example_ in the examples folder.
 ## Misc.
