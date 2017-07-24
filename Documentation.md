@@ -91,7 +91,7 @@ To obtain the required icon and image sizes, call,
 	[sz:=] queryButtonIconSize()
 
 * `sz`, return value, an array on the for, `{w:width, h:height}`, which are the required pixel **width** and **height** for the button icons. Example:
-	 
+
 	sz:=taskbarInterface.queryButtonIconSize()
 	Msgbox("The icon width must be: " sz.w  "`nThe icon height must be: " sz.h)
 
