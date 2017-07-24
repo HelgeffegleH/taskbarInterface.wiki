@@ -63,7 +63,7 @@ In the image there are four buttons, button number `1` is the left-most button, 
 	
 	setButtonIcon(n,hIcon)
 
-* `n`, the button number.
+* `n`, the button number which will use the icon.
 * `hIcon`, a handle to the icon which will be used by button `n`. Call `queryButtonIconSize()` to obtain the required size of the icon. See `queryButtonIconSize()` below.
 
 Alternatively, you can define an _image list_, of bitmaps, from which you can specify an image to use for a button. First you add the bitmaps (the list is created on first addition), using,
@@ -73,14 +73,14 @@ Alternatively, you can define an _image list_, of bitmaps, from which you can sp
 * `bitmap`, is a handle to a bitmap or a path to an image, or an object on the form: `bitmap:=[path,iconNumber]`. 
 Path is relative to script directory if not full. 
 * `bitmapIsHandle`, specify `true` if `bitmap` is a valid handle to a bitmap.
-* `nIL`, return value, the added image's index in the image list. The first image has index `1`, second `2 and so on.
+* `nIL`, return value, the added image's index in the image list. The first image has index `1`, second `2` and so on.
 
 When specifying a handle, call `queryButtonIconSize()` to obtain the required size of the bitmap. See `queryButtonIconSize()` below.
 
 	setButtonImage(n,nIL) 	
 
-* `n`, button number. 
-* `nIL`, the index of the image to use as button `n`'s image, this is the number returned by addToImageList()`.
+* `n`, button number which will use the image. 
+* `nIL`, the index of the image to use as button `n`'s image, this is the number returned by `addToImageList()`.
 
 To destroy the image list, call
 
@@ -90,10 +90,14 @@ To obtain the required icon and image sizes, call,
 
 	[sz:=] queryButtonIconSize()
 
-* `sz`, return value, an array on the for, `{w:width, h:height}`, which are the required pixel **width** and **height** for the button icons. Example:
+* `sz`, return value, an array on the for, `{w:width, h:height}`, which are the required pixel **width** and **height** for the button icons.
 
-	sz:=taskbarInterface.queryButtonIconSize()
+Example,
+
+	sz := taskbarInterface.queryButtonIconSize()
 	Msgbox("The icon width must be: " sz.w  "`nThe icon height must be: " sz.h)
+	
+	
 
 ### Add an informative tooltip.
 
@@ -130,10 +134,12 @@ Toggle the interactive state of a button,
 * `n`, the button number. 
 
 Similar to `disableButton(n)`, but the button doesn't gray out.
+For changing or specifying the button callback function,
 
 	setButtonCallback([onButtonClickFunction:=""])
 
-For changing or specifying the button callback function. Omitt to remove callbacks.
+* `onButtonClickFunction`, function name, func or bound func object to use as callback function for button clicks. Omit paramters to remove callbacks
+
 
 ## Icons
 
@@ -147,7 +153,7 @@ To display an overlay icon such as the one depicted above, call,
 Omit the handle paramter to remove the icon.
 * `text`, a string that provides an alt text version of the information conveyed by the overlay, **for accessibility purposes**.
 
-To use a bitmap as the overlay icon, you can use LoadPictureType to load a bitmap as an icon, see https://github.com/HelgeffegleH/LoadPictureType
+To use a bitmap as the overlay icon, you can use LoadPictureType to load a bitmap as an icon, see [LoadPictureType](https://github.com/HelgeffegleH/LoadPictureType "LoadPictureType")
 
 Change the taskbar icon, and / or the window caption icon,
 	
@@ -162,7 +168,8 @@ The system displays the large icon in the ALT+TAB dialog box, and the small icon
 
 The thumbnail preview is the _live display_ of a window which is shown when you hover the mouse cursor over the window's taskbar button. The peek preview is the _live display_ of the window which is shown when you hover the mouse cursor over the thumbnail preview. The thumbnail preview is also shown in the `alt-tab` and `win-tab` menues. You can change these preview to display the bitmap(s) of your choise,
 
-		enableCustomThumbnailPreview(bitmapOrBitmapFunc[, rate:=0, autoDeleteBitmap:=true, addBorder:=false])
+	enableCustomThumbnailPreview(bitmapOrBitmapFunc[, rate:=0, autoDeleteBitmap:=true, addBorder:=false])
+
 * `bitmapOrBitmapFunc`,	a bitmap handle to use as a static image in the preview, or a func object. This function should return a bitmap handle to be used as thumbnail preview for the interface's window.
 * `rate`, the rate in ms at which the bitmap will be updated, `bitmapFunc` will be called every `rate` ms, requesting a new bitmap handle in return. Set `rate` 0 if passing a bitmap as `bitmapOrBitmapFunc`.
 * `autoDeleteBitmap`, set to `true` to let the interface dispose of the bitmap when it is finished with it.
