@@ -168,7 +168,7 @@ The system displays the large icon in the `ALT+TAB` preview, and the small icon 
 
 ![Custom thumbnail preview](https://github.com/HelgeffegleH/taskbarInterface/raw/master/wikipics/thumbnailPreview.png)
 
-Image shows a custom thumbnail, displaying the time (live), see the `examples` folder.
+Image shows a custom thumbnail, displaying the current time (live), see the `examples` folder.
 
 The thumbnail preview is the _live display_ of a window which is shown when you hover the mouse cursor over the window's taskbar button. The peek preview is the _live display_ of the window which is shown when you hover the mouse cursor over the thumbnail preview. The thumbnail preview is also shown in the `ALT+TAB` and `WIN+TAB` menus. You can change these preview to display the bitmap(s) of your choise,
 
