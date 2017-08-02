@@ -13,7 +13,16 @@ For custom thumbnail previews, the message `WM_DWMSENDICONICTHUMBNAIL=0x0323` is
 For custom peek previews, the message `WM_DWMSENDICONICLIVEPREVIEWBITMAP:=0x326` is monitored. 
 For the purpose of keeping buttons and icon overlays persistent, `RegisterWindowMessage` is used to monitor `TaskbarCreated` and `TaskbarButtonCreated` events. The message monitoring is automatically stopped when no interfaces requires them.
 
+## Error handling.
+
+By default, exeptions are thrown on failures such as invalid input or failed API calls. To supress exceptions thrown by explicit `throw`s, specify `mute:=true` when [attaching](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#attatch "Visit the documentation") an interface. Not recommended during development and debugging. The user is responsible for handling compabillity issues, see __Compabillity__ below
+
 ## APIs
 
 * Buttons progress bars and icon overlay uses [ITaskbarList3](https://msdn.microsoft.com/en-us/library/windows/desktop/dd391692(v=vs.85).aspx "Visit msdn") methods.
 * Previews uses [DWM](https://msdn.microsoft.com/en-us/library/windows/desktop/aa969499(v=vs.85).aspx "Visit DWM reference at msdn") functions.
+
+## Compabillity
+
+* DWM functions requires Windows Vista or newer.
+* ITaskbarList3 methods requires Windows 7 or newer.
