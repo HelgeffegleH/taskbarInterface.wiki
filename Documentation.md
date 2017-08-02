@@ -1,4 +1,4 @@
-## Attatch
+## Attach
 
 The first step is to attach an interface to a window. The application must own the window.
 
