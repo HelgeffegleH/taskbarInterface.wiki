@@ -215,6 +215,8 @@ The default thumbnail preview shows a live preview of the entire window, this pr
 * `right`, the x-coordinate of the lower-right corner of the rectangle. (`x2`)
 * `bottom`, the y-coordinate of the lower-right corner of the rectangle. (`y2`)
 
+When clipping the prevew, please mind [DPI scaling](https://lexikos.github.io/v2/docs/commands/GuiCreate.htm#DPIScale "AHK docs").
+
 Some related [dwm](https://msdn.microsoft.com/en-us/library/windows/desktop/aa969499(v=vs.85).aspx "Desktop Window Manager") functions for the peek preview,
 	
 	disallowPeek(){	; Do not show peek preview for the window.
