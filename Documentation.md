@@ -2,12 +2,11 @@
 
 The first step is to attach an interface to a window. The application must own the window.
 
-	tbi := new taskbarInterface(hWnd [, callbackFunction:="", mute:=false])
+	tbi := new taskbarInterface(hWnd [, callbackFunction:=""])
 ### Parameters
 
 * `hWnd`, handle to the window to which the interface will apply.
 * `callbackFunction`, a function name, func or bound func object, which will be called when a taskbar button is clicked.
-* `mute`, set to true to suppress exceptions thrown on failure.
 
 About the callback function,
 
@@ -68,11 +67,10 @@ In the image there are four buttons, button number `1` is the left-most button, 
 
 Alternatively, you can define an _image list_, of bitmaps, from which you can specify an image to use for a button. First you add the bitmaps (the list is created on first addition), using,
 
-	[nIL:=] addToImageList(bitmap[,bitmapIsHandle:=false])
+	[nIL:=] addToImageList(bitmap)
 
-* `bitmap`, is a handle to a bitmap or a path to an image, or an object on the form: `bitmap:=[path,iconNumber]`. 
+* `bitmap`, is a handle (integer) to a bitmap or a path (string) to an image, or an object on the form: `bitmap:=[path,iconNumber]`. 
 Path is relative to script directory if not full. 
-* `bitmapIsHandle`, specify `true` if `bitmap` is a valid handle to a bitmap.
 * `nIL`, return value, the added image's index in the image list. The first image has index `1`, second `2` and so on.
 
 When specifying a handle, call `queryButtonIconSize()` to obtain the required size of the bitmap. See `queryButtonIconSize()` below.
