@@ -1,11 +1,18 @@
 # All methods
 
+* [Attach](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#attach)
 * [Buttons](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#button-methods)
 * [Progress bar](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#progress-bar-methods)
 * [Taskbar icon](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#taskbar-icon-methods)
 * [Thumbnail preview](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#thumbnail-and-peek-preview)
 * [Templates](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#template-methods)
 * [Misc](https://github.com/HelgeffegleH/taskbarInterface/wiki/Quick-reference#misc)
+
+## Attach
+**[Attach docs](https://github.com/HelgeffegleH/taskbarInterface/wiki/Documentation#attach)**
+```autohotkey
+tbi := new taskbarInterface(hWnd [, callbackFunction:=""])
+```
 
 ## Button methods
 
@@ -15,7 +22,7 @@
 	hideButton(n)	
 	disableButton(n)
 	enableButton(n) 
-	[nIL:=] addToImageList(bitmap [,bitmapIsHandle:=false])
+	[nIL:=] addToImageList(bitmap)
 	setButtonImage(n,nIL)
 	setButtonIcon(n,hIcon)
 	queryButtonIconSize()
